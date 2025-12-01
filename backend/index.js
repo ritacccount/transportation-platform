@@ -169,9 +169,10 @@ app.get('/api/trips', isAuthenticated, (req, res) => {
     if (err) return res.status(500).json({ message: 'Database error' });
     //calculate price for each trip!!
     const tripsWithPrice = results.map(trip => ({
-      ...trip,
-      price: (trip.miles * 1) + trip.fixed_price
-    }));
+  ...trip,
+  price: (trip.miles * 1) + trip.fixed_price,
+  driver_earning: ((trip.miles * 1) + trip.fixed_price) * 0.7  // 70% for driver 
+     }));
     res.json(tripsWithPrice);
   });
 });
